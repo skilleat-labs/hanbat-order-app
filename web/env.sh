@@ -6,8 +6,15 @@
 set -e
 
 : "${API_URL:=/api}"
+: "${API_BACKEND:=http://hanbat-api}"
+
+# trailing slash 보장 (nginx proxy_pass path stripping에 필요)
+API_BACKEND_URL="${API_BACKEND%/}/"
 
 echo "[env.sh] Injecting API_URL=${API_URL} into app.js"
 sed -i "s|%%API_URL%%|${API_URL}|g" /usr/share/nginx/html/app.js
+
+echo "[env.sh] Injecting API_BACKEND_URL=${API_BACKEND_URL} into nginx.conf"
+sed -i "s|%%API_BACKEND_URL%%|${API_BACKEND_URL}|g" /etc/nginx/conf.d/default.conf
 
 echo "[env.sh] Done."
