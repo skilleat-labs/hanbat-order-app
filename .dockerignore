@@ -1,0 +1,15 @@
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.venv
+**/venv
+**/.env
+api/data/*.db
+api/data/*.sqlite
+**/node_modules
+**/.git
+**/.gitignore
+**/README.md
+**/docker-compose*.yml
+**/scripts

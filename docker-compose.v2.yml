@@ -1,0 +1,15 @@
+# v2 오버레이 — 다음과 같이 사용:
+#   docker-compose -f docker-compose.yml -f docker-compose.v2.yml up -d
+#
+# 이 파일만 바뀌는 값을 덮어씀; 나머지 설정은 docker-compose.yml에서 상속
+
+services:
+  api:
+    image: skilleat/hanbat-order-api:v2.0.0
+    environment:
+      - APP_VERSION=2.0.0
+
+  web:
+    image: skilleat/hanbat-order-web:v2.0.0
+    environment:
+      - API_URL=http://localhost:8080
