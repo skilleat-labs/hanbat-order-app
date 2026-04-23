@@ -37,7 +37,7 @@ PIDS=()
 for i in $(seq 1 "$CONCURRENT"); do
   (
     while true; do
-      curl -s "${BASE_URL}/orders?userId=3030" > /dev/null 2>&1 || true
+      curl -s "${BASE_URL}/api/orders?userId=3030" > /dev/null 2>&1 || true
     done
   ) &
   PIDS+=($!)
@@ -46,7 +46,7 @@ done
 # 지속 시간 동안 containerInstanceId 변화 모니터링
 echo "── containerInstanceId 변화 (스케일 아웃 확인) ──"
 for i in $(seq 1 "$DURATION"); do
-  INSTANCE=$(curl -s "${BASE_URL}/orders?userId=3030" 2>/dev/null | \
+  INSTANCE=$(curl -s "${BASE_URL}/api/orders?userId=3030" 2>/dev/null | \
     python3 -c "import json,sys; d=json.load(sys.stdin); print(d['meta']['containerInstanceId'])" 2>/dev/null || echo "ERR")
   TS=$(date +%H:%M:%S)
   echo "  ${TS}  Replica: ${INSTANCE}"
